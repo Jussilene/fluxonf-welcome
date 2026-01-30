@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FluxoNF • Acesso</title>
+  <meta name="robots" content="noindex,nofollow" />
+
+  <style>
+    :root{
+      --bg:#0B1020;
+      --bg2:#0E1730;
+      --card: rgba(16, 24, 44, .72);
+      --text:#EAF0FF;
+      --muted:#A9B6D3;
+
+      --blue:#3B82F6;
+      --blue2:#67A3FF;
+      --green:#22C55E;
+      --green2:#66FF9C;
+
+      --line: rgba(255,255,255,.12);
+      --line2: rgba(255,255,255,.08);
+
+      --shadow: 0 28px 90px rgba(0,0,0,.55);
+      --shadow2: 0 16px 40px rgba(0,0,0,.35);
+
+      --r: 26px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(900px 520px at 14% 8%, rgba(59,130,246,.22), transparent 60%),
+        radial-gradient(900px 520px at 86% 10%, rgba(103,163,255,.10), transparent 60%),
+        radial-gradient(900px 520px at 70% 70%, rgba(34,197,94,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      display:grid;
+      place-items:center;
+      padding:24px;
+      overflow:hidden;
+    }
+
+    /* fundo com movimento suave */
+    .glow{
+      position:fixed;
+      inset:-45%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(59,130,246,.20), transparent 45%),
+        radial-gradient(circle at 72% 35%, rgba(103,163,255,.12), transparent 48%),
+        radial-gradient(circle at 54% 72%, rgba(34,197,94,.10), transparent 45%);
+      filter: blur(48px);
+      animation: float 9s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes float{
+      0%,100%{transform:translate3d(0,0,0) scale(1)}
+      50%{transform:translate3d(0,-22px,0) scale(1.05)}
+    }
+
+    /* ✅ Card MAIOR (quase “dobro”) */
+    .card{
+      width: min(1040px, 100%);
+      min-height: 380px;
+      padding: 44px 40px;
+      border-radius: var(--r);
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      position:relative;
+      overflow:hidden;
+
+      /* animação de entrada */
+      transform: translateY(10px) scale(.985);
+      opacity: 0;
+      animation: enter .65s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+    @keyframes enter{
+      to{ transform: translateY(0) scale(1); opacity:1; }
+    }
+
+    /* detalhe de brilho no topo */
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius: calc(var(--r) + 2px);
+      background: linear-gradient(120deg, rgba(59,130,246,.28), rgba(34,197,94,.14), transparent 55%);
+      opacity:.35;
+      filter: blur(18px);
+      pointer-events:none;
+    }
+    .card::after{
+      content:"";
+      position:absolute;
+      top:-120px; left:-120px;
+      width:280px; height:280px;
+      background: radial-gradient(circle, rgba(103,163,255,.22), transparent 60%);
+      filter: blur(10px);
+      pointer-events:none;
+    }
+
+    /* conteúdo central */
+    .content{
+      position:relative;
+      z-index:1;
+      text-align:center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    h1{
+      margin:0;
+      font-size: 44px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .brand{
+      background: linear-gradient(90deg, var(--blue), var(--blue2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-weight: 900;
+    }
+
+    .sub{
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 720px;
+    }
+
+    .pill{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      margin-top: 18px;
+      padding: 10px 14px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.05);
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .dot{
+      width:9px; height:9px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 5px rgba(34,197,94,.16);
+    }
+
+    /* ✅ Botões CENTRALIZADOS */
+    .actions{
+      margin-top: 26px;
+      display:flex;
+      justify-content:center;
+      gap: 14px;
+      flex-wrap:wrap;
+    }
+
+    /* botões modernos e animados */
+    .btn{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      min-height: 52px;
+      min-width: 220px;
+      font-weight: 900;
+      text-decoration:none;
+      cursor:pointer;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      box-shadow: var(--shadow2);
+      transition: transform .12s ease, filter .14s ease, box-shadow .14s ease;
+      overflow:hidden;
+      user-select:none;
+    }
+
+    .btn:hover{
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 48px rgba(0,0,0,.45);
+    }
+    .btn:active{
+      transform: translateY(0px) scale(.99);
+    }
+
+    /* brilho animado no hover */
+    .btn::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: linear-gradient(120deg,
+        transparent 35%,
+        rgba(255,255,255,.18) 50%,
+        transparent 65%);
+      transform: translateX(-40%);
+      transition: transform .5s ease;
+      pointer-events:none;
+    }
+    .btn:hover::before{
+      transform: translateX(40%);
+    }
+
+    /* botão principal com gradiente */
+    .btnPrimary{
+      border:0;
+      color:#06210f;
+      background: linear-gradient(90deg, var(--green), var(--green2));
+    }
+
+    /* ícone simples (sem emoji) */
+    .ico{
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.85);
+      box-shadow: 0 0 0 6px rgba(255,255,255,.08);
+    }
+
+    /* dica final mais clean */
+    .tip{
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .tip b{ color: var(--text); }
+
+    @media (max-width:720px){
+      .card{ padding: 34px 18px; min-height: 420px; }
+      h1{ font-size: 34px; }
+      .btn{ width: 100%; min-width: unset; }
+      .actions{ gap: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glow"></div>
+
+  <main class="card">
+    <div class="content">
+      <h1>Bem-vindo(a) ao <span class="brand">FluxoNF</span></h1>
+
+      <p class="sub">
+        Seu acesso foi liberado. Clique no botão abaixo para entrar e fazer login no sistema.
+      </p>
+
+      <div class="pill"><span class="dot"></span> Acesso • Histórico • Organização por empresa</div>
+
+      <div class="actions">
+        <!-- ✅ LINK DO SISTEMA -->
+        <a class="btn btnPrimary" href="http://3.92.139.33:3010/" target="_blank" rel="noopener">
+          Entrar no FluxoNF
+        </a>
+
+        <!-- ✅ LINK DO CLUB -->
+        <a class="btn" href="https://hotmart.com/pt-br/club/fluxonf" target="_blank" rel="noopener">
+          Voltar à Área de Membros
+        </a>
+      </div>
+
+      <div class="tip">
+        <b>Dica:</b> se o navegador mostrar uma mensagem de confirmação ao abrir o sistema,
+        clique em <b>“Avançar”</b> ou <b>“Continuar”</b> para prosseguir.
+      </div>
+    </div>
+  </main>
+</body>
+</html>
